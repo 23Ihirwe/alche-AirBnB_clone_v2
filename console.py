@@ -114,17 +114,40 @@ class HBNBCommand(cmd.Cmd):
         pass
 
     def do_create(self, args):
-        """ Create an object of any class"""
+        """ Create an object of any class with parameters """
         if not args:
             print("** class name missing **")
             return
-        elif args not in HBNBCommand.classes:
+        arg_list = args.split()
+        class_name = arg_list[0]
+        if class_name not in HBNBCommand.classes:
             print("** class doesn't exist **")
             return
-        new_instance = HBNBCommand.classes[args]()
-        storage.save()
+        new_instance = HBNBCommand.classes[class_name]()
+        for param in arg_list[1:]:
+            if "=" not in param:
+                continue
+            key, value = param.split("=", 1)
+            if not key or not value:
+                continue
+            if value.startswith('"') and value.endswith('"') and len(value) >= 2:
+                val = value[1:-1]
+                if '"' in val.replace('\"', ''):
+                    continue
+                val = val.replace('\"', '"').replace('_', ' ')
+                setattr(new_instance, key, val)
+            elif "." in value:
+                try:
+                    setattr(new_instance, key, float(value))
+                except ValueError:
+                    continue
+            else:
+                try:
+                    setattr(new_instance, key, int(value))
+                except ValueError:
+                    continue
+        new_instance.save()
         print(new_instance.id)
-        storage.save()
 
     def help_create(self):
         """ Help information for the create method """

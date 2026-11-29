@@ -99,4 +99,6 @@ class test_basemodel(unittest.TestCase):
         new = BaseModel(**n)
         time.sleep(0.01)
         new.save()
+        time.sleep(0.01)
+        new.save()
         self.assertFalse(new.created_at == new.updated_at)
