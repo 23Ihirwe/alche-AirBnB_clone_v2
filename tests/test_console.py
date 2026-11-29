@@ -71,5 +71,14 @@ class TestConsoleCreate(unittest.TestCase):
         self.assertFalse(hasattr(obj, "invalid_param"))
 
 
+    @unittest.skipIf(os.getenv('HBNB_TYPE_STORAGE') == 'db',
+                     "FileStorage only")
+    def test_create_state_regular(self):
+        """Test creating a State without parameters."""
+        with patch('sys.stdout', new=StringIO()) as f:
+            HBNBCommand().onecmd('create State')
+            state_id = f.getvalue().strip()
+        self.assertIn("State.{}".format(state_id), storage.all())
+
 if __name__ == "__main__":
     unittest.main()
