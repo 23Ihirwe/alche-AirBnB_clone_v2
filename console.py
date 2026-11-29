@@ -130,7 +130,8 @@ class HBNBCommand(cmd.Cmd):
             key, value = param.split("=", 1)
             if not key or not value:
                 continue
-            if value.startswith('"') and value.endswith('"') and len(value) >= 2:
+            if (value.startswith('"') and value.endswith('"') and
+                    len(value) >= 2):
                 val = value[1:-1]
                 if '"' in val.replace('\"', ''):
                     continue
@@ -342,6 +343,7 @@ class HBNBCommand(cmd.Cmd):
         """ Help information for the update class """
         print("Updates an object with new information")
         print("Usage: update <className> <id> <attName> <attVal>\n")
+
 
 if __name__ == "__main__":
     HBNBCommand().cmdloop()

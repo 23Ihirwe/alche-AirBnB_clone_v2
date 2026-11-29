@@ -70,7 +70,6 @@ class TestConsoleCreate(unittest.TestCase):
         self.assertIsInstance(obj.latitude, float)
         self.assertFalse(hasattr(obj, "invalid_param"))
 
-
     @unittest.skipIf(os.getenv('HBNB_TYPE_STORAGE') == 'db',
                      "FileStorage only")
     def test_create_state_regular(self):
@@ -79,6 +78,7 @@ class TestConsoleCreate(unittest.TestCase):
             HBNBCommand().onecmd('create State')
             state_id = f.getvalue().strip()
         self.assertIn("State.{}".format(state_id), storage.all())
+
 
 if __name__ == "__main__":
     unittest.main()
