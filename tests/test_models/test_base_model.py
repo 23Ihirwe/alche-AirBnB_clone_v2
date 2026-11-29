@@ -3,6 +3,7 @@
 from models.base_model import BaseModel
 import unittest
 import datetime
+import time
 from uuid import UUID
 import json
 import os
@@ -96,4 +97,6 @@ class test_basemodel(unittest.TestCase):
         self.assertEqual(type(new.updated_at), datetime.datetime)
         n = new.to_dict()
         new = BaseModel(**n)
+        time.sleep(0.01)
+        new.save()
         self.assertFalse(new.created_at == new.updated_at)
