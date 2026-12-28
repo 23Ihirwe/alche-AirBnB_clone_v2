@@ -1,18 +1,25 @@
 #!/usr/bin/python3
-"""Generates a .tgz archive from the contents of the web_static folder."""
+"""Fabric script that generates a .tgz archive from web_static."""
 from datetime import datetime
-from fabric.api import local
 import os
+from fabric.api import local
 
 
 def do_pack():
-    """Pack web_static files into a timestamped .tgz archive."""
+    """Generates a .tgz archive from the contents of web_static."""
     try:
+        if not os.path.isdir("web_static"):
+            return None
         if not os.path.isdir("versions"):
-            os.makedirs("versions")
-        now = datetime.now().strftime("%Y%m%d%H%M%S")
-        archive_path = "versions/web_static_{}.tgz".format(now)
-        local("tar -cvzf {} web_static".format(archive_path))
+            local("mkdir -p versions")
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        archive_path = "versions/web_static_{}.tgz".format(timestamp)
+        print("Packing web_static to {}".format(archive_path))
+        result = local("tar -cvzf {} web_static".format(archive_path))
+        if result.failed:
+            return None
+        size = os.path.getsize(archive_path)
+        print("web_static packed: {} -> {}Bytes".format(archive_path, size))
         return archive_path
     except Exception:
         return None
